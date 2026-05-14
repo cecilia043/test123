@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>壹乐文教育 - 考研培训专家</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --orange-primary: #FF6B35;
+            --orange-light: #FF8C5A;
+            --orange-dark: #E55A2B;
+            --orange-gradient: linear-gradient(135deg, #FF8C5A 0%, #FF6B35 50%, #E55A2B 100%);
+            --text-dark: #2D2D2D;
+            --text-gray: #666666;
+            --text-light: #999999;
+            --bg-light: #FFF9F5;
+            --bg-white: #FFFFFF;
+            --shadow-sm: 0 2px 8px rgba(255, 107, 53, 0.1);
+            --shadow-md: 0 4px 20px rgba(255, 107, 53, 0.15);
+            --shadow-lg: 0 8px 40px rgba(255, 107, 53, 0.2);
+        }
+
+        body {
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-dark);
+            background: var(--bg-white);
+            line-height: 1.6;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 0 60px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-logo-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--orange-gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 900;
+            font-size: 20px;
+        }
+
+        .nav-logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            background: var(--orange-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--orange-primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--orange-primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--orange-gradient);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 60px 100px;
+            background: linear-gradient(135deg, #FFF9F5 0%, #FFE8DC 50%, #FFDCC8 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(255,107,53,0.08) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: var(--orange-primary);
+            font-weight: 600;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: #52C41A;
+            border-radius: 50%;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .hero-title {
+            font-size: 56px;
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 24px;
+        }
+
+        .hero-title .highlight {
+            background: var(--orange-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            color: var(--text-gray);
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+        }
+
+        .btn-primary {
+            background: var(--orange-gradient);
+            color: white;
+            padding: 16px 36px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--orange-primary);
+            padding: 16px 36px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            border: 2px solid var(--orange-primary);
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background: var(--orange-primary);
+            color: white;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 50px;
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255,107,53,0.15);
+        }
+
+        .stat-item {
+            text-align: left;
+        }
+
+        .stat-number {
+            font-size: 42px;
+            font-weight: 900;
+            background: var(--orange-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-gray);
+            margin-top: 4px;
+        }
+
+        .hero-visual {
+            position: relative;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(145deg, #FFE0D0 0%, #FFD4C0 100%);
+            border-radius: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .hero-image-content {
+            position: absolute;
+            inset: 30px;
+            background: white;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .hero-image-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--orange-gradient);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .hero-image-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .hero-image-sub {
+            font-size: 14px;
+            color: var(--text-gray);
+            margin-top: 8px;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: white;
+            padding: 16px 20px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .floating-card-1 {
+            top: 20px;
+            right: -20px;
+            animation-delay: 0s;
+        }
+
+        .floating-card-2 {
+            bottom: 40px;
+            left: -30px;
+            animation-delay: 1s;
+        }
+
+        .floating-card-3 {
+            top: 50%;
+            right: -40px;
+            animation-delay: 2s;
+        }
+
+        .card-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--bg-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .card-text {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .card-sub {
+            font-size: 11px;
+            color: var(--text-gray);
+        }
+
+        /* Section Common */
+        .section {
+            padding: 100px 60px;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: var(--bg-light);
+            color: var(--orange-primary);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 42px;
+            font-weight: 900;
+            margin-bottom: 16px;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--text-gray);
+        }
+
+        /* 课程模块 */
+        .courses {
+            background: var(--bg-light);
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.4s;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .course-image {
+            height: 200px;
+            background: linear-gradient(135deg, #FFE0D0 0%, #FFD4C0 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .course-image-icon {
+            width: 70px;
+            height: 70px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .course-tag {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: var(--orange-primary);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .course-content {
+            padding: 28px;
+        }
+
+        .course-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .course-desc {
+            font-size: 14px;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .course-price {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--orange-primary);
+        }
+
+        .course-price span {
+            font-size: 14px;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        .course-btn {
+            background: var(--bg-light);
+            color: var(--orange-primary);
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.3s;
+        }
+
+        .course-btn:hover {
+            background: var(--orange-primary);
+            color: white;
+        }
+
+        /* 师资介绍 */
+        .teachers {
+            background: white;
+        }
+
+        .teacher-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .teacher-card {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 24px;
+            transition: all 0.4s;
+            background: var(--bg-light);
+        }
+
+        .teacher-card:hover {
+            background: white;
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-5px);
+        }
+
+        .teacher-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #FFE0D0 0%, #FFD4C0 100%);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            overflow: hidden;
+        }
+
+        .teacher-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .teacher-title {
+            font-size: 13px;
+            color: var(--orange-primary);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .teacher-desc {
+            font-size: 13px;
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        /* 服务特色 */
+        .features {
+            background: var(--bg-light);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 24px;
+            text-align: center;
+            transition: all 0.4s;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--orange-gradient);
+            border-radius: 20px;
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+        }
+
+        .feature-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .feature-desc {
+            font-size: 14px;
+            color: var(--text-gray);
+            line-height: 1.7;
+        }
+
+        /* 学员评价 */
+        .testimonials {
+            background: white;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: var(--bg-light);
+            padding: 36px;
+            border-radius: 24px;
+            position: relative;
+            transition: all 0.4s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .testimonial-quote {
+            font-size: 48px;
+            color: var(--orange-primary);
+            opacity: 0.3;
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-family: serif;
+        }
+
+        .testimonial-text {
+            font-size: 15px;
+            color: var(--text-gray);
+            line-height: 1.8;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--orange-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .testimonial-info h4 {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .testimonial-info p {
+            font-size: 13px;
+            color: var(--text-gray);
+        }
+
+        /* CTA Section */
+        .cta {
+            background: var(--orange-gradient);
+            padding: 80px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-size: 42px;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 16px;
+        }
+
+        .cta-subtitle {
+            font-size: 18px;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 40px;
+        }
+
+        .cta-form {
+            display: flex;
+            gap: 12px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .cta-input {
+            flex: 1;
+            padding: 16px 24px;
+            border: none;
+            border-radius: 30px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .cta-button {
+            background: var(--text-dark);
+            color: white;
+            padding: 16px 36px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .cta-button:hover {
+            background: #1a1a1a;
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 60px 60px 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto 50px;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--orange-gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 20px;
+        }
+
+        .footer-logo-text {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .footer-desc {
+            font-size: 14px;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .social-icon:hover {
+            background: var(--orange-primary);
+        }
+
+        .footer-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--orange-primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 13px;
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-container { grid-template-columns: 1fr; }
+            .course-grid, .teacher-grid, .feature-grid, .testimonial-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .section { padding: 60px 20px; }
+            .hero { padding: 120px 20px 60px; }
+            .navbar { padding: 0 20px; }
+            .nav-links { display: none; }
+            .hero-title { font-size: 36px; }
+            .course-grid, .teacher-grid, .feature-grid, .testimonial-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .cta-form { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-logo">
+            <div class="nav-logo-icon">乐</div>
+            <span class="nav-logo-text">壹乐文</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#">首页</a></li>
+            <li><a href="#courses">课程中心</a></li>
+            <li><a href="#teachers">师资团队</a></li>
+            <li><a href="#features">服务保障</a></li>
+            <li><a href="#testimonials">学员故事</a></li>
+        </ul>
+        <a href="#" class="nav-cta">立即咨询</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">考研培训 · 品质之选</div>
+                <h1 class="hero-title">
+                    助力考研学子<br>
+                    <span class="highlight">一战成硕</span>
+                </h1>
+                <p class="hero-subtitle">
+                    壹乐文教育，专注考研培训多年，汇聚名校名师，<br>
+                    以专业、科学、高效的教学体系，助你通往理想学府。
+                </p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn-primary">
+                        咨询课程
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="btn-secondary">
+                        预约试听
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">学员满意度</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">5000+</div>
+                        <div class="stat-label">成功上岸学员</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">名校师资</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-image">
+                    <div class="hero-image-content">
+                        <div class="hero-image-icon">📚</div>
+                        <div class="hero-image-text">考研备考全程规划</div>
+                        <div class="hero-image-sub">个性化方案 · 名师授课 · 全程督学</div>
+                    </div>
+                    <div class="floating-card floating-card-1">
+                        <div class="card-icon">🎯</div>
+                        <div>
+                            <div class="card-text">精准定位</div>
+                            <div class="card-sub">院校专业分析</div>
+                        </div>
+                    </div>
+                    <div class="floating-card floating-card-2">
+                        <div class="card-icon">📖</div>
+                        <div>
+                            <div class="card-text">系统课程</div>
+                            <div class="card-sub">全科覆盖</div>
+                        </div>
+                    </div>
+                    <div class="floating-card floating-card-3">
+                        <div class="card-icon">🏆</div>
+                        <div>
+                            <div class="card-text">高上岸率</div>
+                            <div class="card-sub">值得信赖</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 课程中心 -->
+    <section id="courses" class="section courses">
+        <div class="section-header">
+            <span class="section-tag">课程中心</span>
+            <h2 class="section-title">精品课程 · 直击考点</h2>
+            <p class="section-subtitle">针对不同阶段学员，量身定制学习方案，全方位提升备考效率</p>
+        </div>
+        <div class="course-grid">
+            <div class="course-card">
+                <div class="course-image">
+                    <span class="course-tag">热门</span>
+                    <div class="course-image-icon">📝</div>
+                </div>
+                <div class="course-content">
+                    <h3 class="course-title">全程直通车</h3>
+                    <p class="course-desc">从基础到冲刺，涵盖公共课+专业课，名师全程授课，配套全套资料</p>
+                    <div class="course-meta">
+                        <div class="course-price">¥12,800<span>/全程</span></div>
+                        <a href="#" class="course-btn">了解详情</a>
+                    </div>
+                </div>
+            </div>
+            <div class="course-card">
+                <div class="course-image">
+                    <span class="course-tag">推荐</span>
+                    <div class="course-image-icon">🎯</div>
+                </div>
+                <div class="course-content">
+                    <h3 class="course-title">VIP一对一</h3>
+                    <p class="course-desc">定制专属学习计划，名师一对一辅导，实时答疑，精准突破薄弱环节</p>
+                    <div class="course-meta">
+                        <div class="course-price">¥28,800<span>/全程</span></div>
+                        <a href="#" class="course-btn">了解详情</a>
+                    </div>
+                </div>
+            </div>
+            <div class="course-card">
+                <div class="course-image">
+                    <span class="course-tag">新品</span>
+                    <div class="course-image-icon">🚀</div>
+                </div>
+                <div class="course-content">
+                    <h3 class="course-title">冲刺集训营</h3>
+                    <p class="course-desc">考前密训，高强度冲刺，名师点睛，模拟考试+精讲答疑</p>
+                    <div class="course-meta">
+                        <div class="course-price">¥6,800<span>/期</span></div>
+                        <a href="#" class="course-btn">了解详情</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 师资团队 -->
+    <section id="teachers" class="section teachers">
+        <div class="section-header">
+            <span class="section-tag">师资团队</span>
+            <h2 class="section-title">名校名师 · 专业教学</h2>
+            <p class="section-subtitle">汇聚来自清华、北大、人大等顶尖学府的资深教师，教学经验丰富</p>
+        </div>
+        <div class="teacher-grid">
+            <div class="teacher-card">
+                <div class="teacher-avatar">👨‍🏫</div>
+                <h3 class="teacher-name">徐影老师</h3>
+                <p class="teacher-title">主讲名师</p>
+                <p class="teacher-desc">多年考研辅导经验，擅长因材施教，已帮助数千学子成功上岸</p>
+            </div>
+            <div class="teacher-card">
+                <div class="teacher-avatar">👩‍🏫</div>
+                <h3 class="teacher-name">王明老师</h3>
+                <p class="teacher-title">数学首席</p>
+                <p class="teacher-desc">数学满分获得者，对考研数学有独到见解，押题命中率高</p>
+            </div>
+            <div class="teacher-card">
+                <div class="teacher-avatar">👨‍🏫</div>
+                <h3 class="teacher-name">李华老师</h3>
+                <p class="teacher-title">英语主讲</p>
+                <p class="teacher-desc">英语专业八级，深谙考研英语命题规律，擅长写作与阅读技巧</p>
+            </div>
+            <div class="teacher-card">
+                <div class="teacher-avatar">👩‍🏫</div>
+                <h3 class="teacher-name">张静老师</h3>
+                <p class="teacher-title">政治名师</p>
+                <p class="teacher-desc">政治经济学博士，对时政热点把握精准，教学风格生动有趣</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 服务特色 -->
+    <section id="features" class="section features">
+        <div class="section-header">
+            <span class="section-tag">服务保障</span>
+            <h2 class="section-title">为什么选择壹乐文</h2>
+            <p class="section-subtitle">全方位服务支持，让备考之路更轻松</p>
+        </div>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📋</div>
+                <h3 class="feature-title">个性规划</h3>
+                <p class="feature-desc">根据学员基础与目标，定制专属学习方案，精准定位院校专业</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📺</div>
+                <h3 class="feature-title">名师授课</h3>
+                <p class="feature-desc">顶级师资团队，线上线下同步教学，随时回放复习</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎓</div>
+                <h3 class="feature-title">全程督学</h3>
+                <p class="feature-desc">专属学管师全程跟踪，定期测评，及时调整学习计划</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💬</div>
+                <h3 class="feature-title">答疑服务</h3>
+                <p class="feature-desc">24小时在线答疑，问题不过夜，扫清备考路上的一切障碍</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 学员评价 -->
+    <section id="testimonials" class="section testimonials">
+        <div class="section-header">
+            <span class="section-tag">学员故事</span>
+            <h2 class="section-title">他们都在壹乐文实现了梦想</h2>
+            <p class="section-subtitle">听听已经上岸的学长学姐怎么说</p>
+        </div>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <span class="testimonial-quote">"</span>
+                <p class="testimonial-text">当初复习遇到瓶颈，壹乐文的老师们给了我很大的帮助。特别是徐影老师的一对一辅导，让我的成绩有了质的飞跃，最终成功上岸北大！</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">陈</div>
+                    <div class="testimonial-info">
+                        <h4>陈同学</h4>
+                        <p>上岸北京大学 · 初试390+</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <span class="testimonial-quote">"</span>
+                <p class="testimonial-text">壹乐文的课程体系非常完善，从基础到冲刺安排得很合理。学管老师的监督也很到位，让我这个自律性差的人也能坚持下来。</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">刘</div>
+                    <div class="testimonial-info">
+                        <h4>刘同学</h4>
+                        <p>上岸复旦大学 · 二战成功</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <span class="testimonial-quote">"</span>
+                <p class="testimonial-text">报了全程班，性价比很高！资料很全，答疑服务也很及时。考研这条路很苦，但有壹乐文陪我，感觉不那么孤单了。</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">张</div>
+                    <div class="testimonial-info">
+                        <h4>张同学</h4>
+                        <p>上岸浙江大学 · 在职备考</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="cta-content">
+            <h2 class="cta-title">开启你的考研之旅</h2>
+            <p class="cta-subtitle">留下你的联系方式，专业顾问将为你量身定制备考方案</p>
+            <form class="cta-form">
+                <input type="text" class="cta-input" placeholder="请输入手机号码">
+                <button type="submit" class="cta-button">立即咨询</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand">
+                    <div class="footer-logo-icon">乐</div>
+                    <span class="footer-logo-text">壹乐文</span>
+                </div>
+                <p class="footer-desc">壹乐文教育，专注考研培训，以专业、科学、高效的教学体系，助每一位学子实现梦想。</p>
+                <div class="footer-social">
+                    <div class="social-icon">微</div>
+                    <div class="social-icon">微</div>
+                    <div class="social-icon">📱</div>
+                </div>
+            </div>
+            <div>
+                <h4 class="footer-title">课程中心</h4>
+                <ul class="footer-links">
+                    <li><a href="#">全程直通车</a></li>
+                    <li><a href="#">VIP一对一</a></li>
+                    <li><a href="#">冲刺集训营</a></li>
+                    <li><a href="#">复试调剂</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">关于我们</h4>
+                <ul class="footer-links">
+                    <li><a href="#">公司简介</a></li>
+                    <li><a href="#">师资团队</a></li>
+                    <li><a href="#">学员故事</a></li>
+                    <li><a href="#">新闻资讯</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">联系我们</h4>
+                <ul class="footer-links">
+                    <li><a href="#">电话：400-888-8888</a></li>
+                    <li><a href="#">邮箱：info@yilewin.com</a></li>
+                    <li><a href="#">地址：北京市海淀区...</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 壹乐文教育 版权所有 | 备案号：京ICP备XXXXXXXX号
+        </div>
+    </footer>
+</body>
+</html>
